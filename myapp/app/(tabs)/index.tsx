@@ -1,14 +1,18 @@
-import { StyleSheet } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { signOut } from 'firebase/auth';
+import { auth } from '../../config/firebaseConfig';
+import { useAuth } from '../../context/AuthContext';
 
-import EditScreenInfo from '@/components/EditScreenInfo';
-import { Text, View } from '@/components/Themed';
+export default function HomeScreen() {
+  const { user } = useAuth();
 
-export default function TabOneScreen() {
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Tab One</Text>
-      <View style={styles.separator} lightColor="#eee" darkColor="rgba(255,255,255,0.1)" />
-      <EditScreenInfo path="app/(tabs)/index.tsx" />
+      <Text style={styles.title}>Welcome, {user?.displayName || 'Friend'}! 🐾</Text>
+      <Text style={styles.subtitle}>PawMatch is coming soon...</Text>
+      <TouchableOpacity style={styles.signOutButton} onPress={() => signOut(auth)}>
+        <Text style={styles.signOutText}>Sign Out</Text>
+      </TouchableOpacity>
     </View>
   );
 }
@@ -16,16 +20,32 @@ export default function TabOneScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignItems: 'center',
     justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: '#FFFAF5',
+    paddingHorizontal: 28,
   },
   title: {
-    fontSize: 20,
-    fontWeight: 'bold',
+    fontSize: 24,
+    fontWeight: '700',
+    color: '#2D3142',
+    marginBottom: 8,
   },
-  separator: {
-    marginVertical: 30,
-    height: 1,
-    width: '80%',
+  subtitle: {
+    fontSize: 15,
+    color: '#999',
+    marginBottom: 40,
+  },
+  signOutButton: {
+    borderWidth: 1.5,
+    borderColor: '#FF6B35',
+    borderRadius: 12,
+    paddingHorizontal: 32,
+    paddingVertical: 12,
+  },
+  signOutText: {
+    color: '#FF6B35',
+    fontSize: 15,
+    fontWeight: '600',
   },
 });
